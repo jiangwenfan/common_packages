@@ -2,10 +2,12 @@
 
 from typing import Any
 
+# voice_key 带有供应商前缀，发布后即使展示名或 voice_id 变化也应保留原键。
 tts: list[dict[str, Any]] = [
     {
         "name": "智斌",
         "voice_id": 501000,
+        "voice_key": "tencent_501000",
         "languages": ["中文", "英文"],
         "sample_rates": [8000, 16000, 24000],
         "emotions": ["中性"],
@@ -19,6 +21,7 @@ tts: list[dict[str, Any]] = [
     {
         "name": "智宇",
         "voice_id": 501003,
+        "voice_key": "tencent_501003",
         "languages": ["中文", "英文"],
         "sample_rates": [8000, 16000, 24000],
         "emotions": ["中性"],
@@ -32,6 +35,7 @@ tts: list[dict[str, Any]] = [
     {
         "name": "智菊",
         "voice_id": 501002,
+        "voice_key": "tencent_501002",
         "languages": ["中文", "英文"],
         "sample_rates": [8000, 16000, 24000],
         "emotions": ["中性"],
@@ -45,6 +49,7 @@ tts: list[dict[str, Any]] = [
     {
         "name": "爱小伊",
         "voice_id": 601013,
+        "voice_key": "tencent_601013",
         "languages": ["中文"],
         "sample_rates": [8000, 16000, 24000],
         "emotions": ["中性"],
@@ -58,6 +63,7 @@ tts: list[dict[str, Any]] = [
     {
         "name": "云嘉瑜",
         "voice_id": 403011,
+        "voice_key": "tencent_403011",
         "languages": ["中文", "英文"],
         "sample_rates": [8000, 16000, 24000],
         "emotions": ["中性"],

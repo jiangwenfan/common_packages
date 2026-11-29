@@ -245,24 +245,25 @@ pytest tests/test_tts/test_azure_manual.py -m manual -s
 pytest tests/test_tts/microsoft_test.py tests/test_tts/test_azure_local_config.py
 ```
 
-### [x] 统一音色目录
+### [x] 统一音色列表
 
 ```python
-from jwf_common_python.tts import TTSVoiceCatalog
+from jwf_common_python.tts import TTSVoiceList
 
-voices = TTSVoiceCatalog.get_voices()
+voices = TTSVoiceList.get_voices()
 ```
 
 目前聚合腾讯云本地维护的音色，无需密钥、SDK 或网络请求。
 返回列表中每项的顶层固定包含 `name`、`voice_id`、`description`、`gender`、
-`supplier`、`category` 和 `other`。六个公共字段保留供应商原始值与类型，
-语言、采样率、情感等其他字段自动归入 `other` 字典；无额外字段时为 `{}`。
+`supplier`、`category`、`voice_key` 和 `other`。`name` 用于展示，
+`voice_id` 保留供应商原始标识和值类型，用于合成。`voice_key` 是全局唯一的稳定字符串，
+展示名变更时继续使用原键。语言、采样率、情感等其他字段归入 `other` 字典，无额外字段时为 `{}`。
 保持供应商返回顺序，每次返回独立副本，不影响供应商原始接口及其完整数据。
 
 离线单元测试：
 
 ```bash
-pytest tests/test_tts/test_voice_catalog.py
+pytest tests/test_tts/test_voice_list.py
 ```
 
 ### [x] 腾讯云 TextToVoice 语音合成
