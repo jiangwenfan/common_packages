@@ -37,7 +37,15 @@ def test_text_without_security_settings(post: Mock) -> None:
 
 @pytest.mark.parametrize(
     ("content", "expected"),
-    [("完成", "通知 完成"), ("任务通知已发送", "任务通知已发送")],
+    [
+        ("完成", "完成\n<< 通知 >>"),
+        ("第一行\n第二行", "第一行\n第二行\n<< 通知 >>"),
+        ("完成\n", "完成\n<< 通知 >>"),
+        ("完成\r\n", "完成\r\n<< 通知 >>"),
+        ("", "<< 通知 >>"),
+        ("任务通知已发送", "任务通知已发送"),
+        ("完成\n<< 通知 >>", "完成\n<< 通知 >>"),
+    ],
 )
 def test_text_keyword_ignores_unused_title(
     post: Mock, content: str, expected: str
@@ -53,7 +61,8 @@ def test_text_keyword_ignores_unused_title(
 @pytest.mark.parametrize(
     ("title", "content", "expected"),
     [
-        ("状态", "完成", "通知 完成"),
+        ("状态", "完成", "完成\n<< 通知 >>"),
+        ("状态", "完成\n", "完成\n<< 通知 >>"),
         ("任务通知", "完成", "完成"),
         ("", "收到通知", "收到通知"),
     ],

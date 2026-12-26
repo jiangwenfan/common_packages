@@ -18,7 +18,9 @@ def _build_payload(
 
     visible_title = title if msg_type == "post" else ""
     if keyword and keyword not in content and keyword not in visible_title:
-        content = f"{keyword} {content}"
+        # 复用正文末尾已有的换行，避免关键词前多出空行。
+        separator = "\n" if content and not content.endswith("\n") else ""
+        content = f"{content}{separator}<< {keyword} >>"
 
     if msg_type == "text":
         return {"msg_type": "text", "content": {"text": content}}
@@ -46,7 +48,7 @@ def send_message(
     sign_secret: str | None = None,
     timeout: float = 10,
 ) -> dict[str, Any]:
-    """返回飞书完整 JSON。关键词缺失时补在正文前，签名与关键词可独立启用。"""
+    """返回飞书完整 JSON。缺失的关键词单独追加到正文末行，可同时启用签名。"""
     payload = _build_payload(msg_type, content, title, keyword)
     if sign_secret:
         payload.update(_signature(sign_secret))
